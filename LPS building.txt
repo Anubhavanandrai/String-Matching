@@ -1,0 +1,56 @@
+
+
+//LPS array building start of KMP
+//very simple but very confusing at same Runtime
+
+// heart of this is when there is no match move back pointer to lps[h-1]; evrything will look fine
+class LPS{
+    
+    public int[] LpsArray(String st){
+      
+      int len= st.length();
+      int[] lps = new int[len];
+      
+      lps[0]=0;
+      int head=0;
+      int tail=1;
+      
+      while(tail<len)
+      {
+         
+         if(st.charAt(tail)==st.charAt(head))
+         {
+           head++;
+           lps[tail]=head;
+           tail++;
+         }
+         else{
+             
+             if(head==0)
+             {
+                lps[tail]=0;
+                tail++;
+             }
+             else{
+                 head= lps[head -1];
+             }
+         } 
+      }
+      return lps;
+     }
+}
+public class Main
+{
+	public static void main(String[] args) {
+	    
+	    String str= "ABABCABAB";
+	    LPS obj= new LPS();
+	    int ans[] = obj.LpsArray(str);
+	    
+	    for( int x: ans)
+	    {
+		System.out.print( x+ " ");
+    	}
+	    
+	}
+}
